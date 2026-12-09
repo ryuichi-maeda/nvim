@@ -21,5 +21,12 @@ return {
 			gitcommit = true,
 			yaml = true,
 		},
+		-- `.nocopilot` を置いたワークスペースでは無効化する
+		should_attach = function(bufnr)
+			if vim.fs.root(bufnr, ".nocopilot") then
+				return false
+			end
+			return require("copilot.config.should_attach").default(bufnr)
+		end,
 	},
 }
